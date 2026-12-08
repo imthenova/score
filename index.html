@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17513E">
+<meta name="apple-mobile-web-app-title" content="斗地主记分">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<title>斗地主记分</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <h1>Scores<span>斗地主</span></h1>
+    <div class="tally"><em id="roundNo" style="font-style:normal">0</em><i>已打局数</i></div>
+  </div>
+
+  <div id="warnbox"></div>
+
+  <div class="hand" id="hand"></div>
+
+  <div class="panel">
+    <p class="lbl">底　分</p>
+    <div class="chips" id="baseChips"></div>
+
+    <p class="lbl sp">炸　弹</p>
+    <div class="chips" id="bombChips"></div>
+
+    <div class="tail">
+      <button class="spring" id="btnSpring">春天 ×2</button>
+      <div class="mult"><b id="multVal">1</b><i id="multExpr">1 分底</i></div>
+    </div>
+
+    <div class="calls">
+      <button class="call lord" id="btnLord">地主赢<small id="sLord"></small></button>
+      <button class="call farm" id="btnFarm">农民赢<small id="sFarm"></small></button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="ledger">
+    <h2>战　绩</h2>
+    <ol id="rounds"></ol>
+  </div>
+
+  <div class="feet">
+    <button class="ghost" id="undo">撤销上一局</button>
+    <button class="ghost" id="reset">清空重来</button>
+  </div>
+
+  <div class="hist">
+    <h2>总　历　史</h2>
+    <div class="sum" id="histSum"></div>
+    <div id="histList"></div>
+    <button class="wipe" id="wipe">清空总历史</button>
+  </div>
+
+  <div class="backup">
+    <button id="copyBtn">复制备份</button>
+    <button id="pasteBtn">粘贴恢复</button>
+    <button id="exportBtn">导出文件</button>
+    <button id="importBtn">导入文件</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</div>
+
+<!-- 粘贴恢复:把「复制备份」得到的文字贴进来 -->
+<div class="sheet" id="pasteSheet" hidden>
+  <div class="sheet-box">
+    <h2>粘贴恢复</h2>
+    <p>把之前「复制备份」得到的整段文字粘贴到下面,点「恢复」。当前数据会被覆盖。</p>
+    <textarea id="pasteText" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <p class="sheet-msg" id="pasteMsg"></p>
+    <div class="sheet-btns">
+      <button class="ghost" id="pasteCancel">取消</button>
+      <button class="ghost ok" id="pasteOk">恢复</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

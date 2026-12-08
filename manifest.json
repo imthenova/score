@@ -1,0 +1,12 @@
+{
+  "name": "斗地主记分",
+  "short_name": "斗地主记分",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#082019",
+  "theme_color": "#17513E",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
